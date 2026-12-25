@@ -121,7 +121,7 @@ La lecture des macro-lots a été ajoutée après cette relecture. La mesure rel
 ## Limites
 
 - Seul le BOAMP est lu. Les petits marchés publiés ailleurs n'y sont pas.
-- Un marché rectifié au format FNSimple n'apparaît plus si sa date limite initiale est passée, même si elle a été repoussée. Exemple du 25/12/2026 : l'avis 26-112628, avec un lot peinture, reporté du 17/12/2026 au 08/01/2027. Le projet voisin [boamp-mcp](https://github.com/enzomartel/boamp-mcp), un serveur MCP pour assistants IA, lit ces reports.
+- Un marché rectifié au format FNSimple n'apparaît plus si sa date limite initiale est passée, même si elle a été repoussée. Exemple du 25/12/2026 : l'avis 26-112628, avec un lot peinture, reporté du 17/12/2026 au 08/01/2027.
 - Un texte de plus de 140 caractères n'est lu que s'il vient de la liste officielle des lots. Un métier cité seulement dans une longue description générale est donc manqué, sauf si l'avis est classé dans sa rubrique.
 - Le second libellé affiché n'est pas toujours un lot : pour l'avis 26-120702, c'est une obligation de formation liée au lot 5.
 - Les distances sont approchées : vol d'oiseau plus 25 %. Sans lieu de chantier précis, c'est l'adresse de l'acheteur qui compte.

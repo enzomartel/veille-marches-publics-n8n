@@ -125,7 +125,7 @@ Read with caution:
 ## Limitations
 
 - Only BOAMP is read. Small tenders published elsewhere are not included.
-- A tender corrected in the FNSimple format disappears once its original deadline has passed, even if it was postponed. Example from 25 December 2026: notice 26-112628, with a painting lot, postponed from 17 December 2026 to 8 January 2027. The sister project [boamp-mcp](https://github.com/enzomartel/boamp-mcp), an MCP server for AI assistants, does read these postponements.
+- A tender corrected in the FNSimple format disappears once its original deadline has passed, even if it was postponed. Example from 25 December 2026: notice 26-112628, with a painting lot, postponed from 17 December 2026 to 8 January 2027.
 - Text longer than 140 characters is only read if it comes from the official list of lots. A trade mentioned only in a long general description is therefore missed, unless the notice is filed under its category.
 - The second label shown is not always a lot: for notice 26-120702, it is a training obligation attached to lot 5.
 - Distances are approximate: straight line plus 25%. Without a precise site location, the buyer's address is used.
