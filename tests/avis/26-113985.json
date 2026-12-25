@@ -1,0 +1,68 @@
+{
+ "idweb": "26-113985",
+ "famille": "FNS",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-11-24",
+ "datelimitereponse": "2027-01-05T11:30:00+00:00",
+ "code_departement": [
+  "35",
+  "22",
+  "56",
+  "53"
+ ],
+ "nomacheteur": "UNIVERSITE DE RENNES",
+ "objet": "Mise en conformité aéraulique du bâtiment 4 de l’IUT de Rennes",
+ "descripteur_libelle": [
+  "Ventilation",
+  "Cloison, faux plafond",
+  "Mobilier",
+  "Laboratoire (matériel)",
+  "Electricité (travaux)",
+  "Menuiserie"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-113985",
+ "donnees": {
+  "FNSimple": {
+   "organisme": {
+    "nomOfficiel": "UNIVERSITE DE RENNES",
+    "ville": "RENNES",
+    "cp": "35700"
+   },
+   "initial": {
+    "communication": {
+     "urlDocConsul": "https://example.com/dossier",
+     "nomContact": "Contact fictif",
+     "adresseMailContact": "contact@example.com",
+     "telContact": "06 39 98 00 01"
+    },
+    "natureMarche": {
+     "intitule": "Mise en conformité aéraulique du bâtiment 4 de l’IUT de Rennes",
+     "description": "La présente procédure adaptée comporte 4 lots traités par marchés séparés pour : lot 1 (Ventilation), lot 2 (Mobilier de laboratoire), lot 3 (Courants forts et faibles), lot 4 (Menuiserie - faux plafond), suivant la décomposition de l'article 2-4 du règlement de la consultation.\n\nSuivant les articles 2-4-2 du règlement de la consultation, le marché comporte une tranche ferme et 3 tranches optionnelles à réponse oblig",
+     "lieuExecution": "Université de Rennes, IUT de Rennes, 3 rue du Clos Courtel, BP 90422, 35704 Rennes"
+    },
+    "lots": {
+     "lot": [
+      {
+       "description": "Ventilation\nCe lot comporte une tranche ferme et trois tranches optionnelles à réponse obligatoire.",
+       "lieuExecutionLivraison": "IUT de Rennes, 3 rue du Clos Courtel, BP 90422, 35704 Rennes"
+      },
+      {
+       "description": "Mobilier de laboratoire\nCe lot comporte une tranche ferme et une tranche optionnelle à réponse obligatoire.",
+       "lieuExecutionLivraison": "IUT de Rennes, 3 rue du Clos Courtel, BP 90422, 35704 Rennes"
+      },
+      {
+       "description": "Courants forts et faibles\nCe lot comporte une tranche ferme et trois tranches optionnelles à réponse obligatoire.",
+       "lieuExecutionLivraison": "IUT de Rennes, 3 rue du Clos Courtel, BP 90422, 35704 Rennes"
+      },
+      {
+       "description": "Menuiserie-Faux plafond\nCe lot comporte une tranche ferme et trois tranches optionnelles à réponse obligatoire.",
+       "lieuExecutionLivraison": "IUT de Rennes, 3 rue du Clos Courtel, BP 90422, 35704 Rennes"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

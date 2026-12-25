@@ -1,0 +1,83 @@
+{
+ "idweb": "26-123605",
+ "famille": "FNS",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-12-21",
+ "datelimitereponse": "2027-02-26T12:00:00+00:00",
+ "code_departement": [
+  "35",
+  "29",
+  "22",
+  "56"
+ ],
+ "nomacheteur": "CHBRE AGRI REGION BRETAGNE",
+ "objet": "Construction d'une porcherie de 240 places engraissement à la station expérimentale de Crécom à Saint Nicolas du Pelem",
+ "descripteur_libelle": [
+  "Bâtiment"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-123605",
+ "donnees": {
+  "FNSimple": {
+   "organisme": {
+    "nomOfficiel": "CHBRE AGRI REGION BRETAGNE",
+    "ville": "Rennes",
+    "cp": "35000"
+   },
+   "initial": {
+    "communication": {
+     "urlDocConsul": "https://example.com/dossier",
+     "nomContact": "Contact fictif",
+     "adresseMailContact": "contact@example.com",
+     "telContact": "06 39 98 00 01"
+    },
+    "natureMarche": {
+     "intitule": "Construction d'une porcherie de 240 places engraissement à la station expérimentale de Crécom à Saint Nicolas du Pelem",
+     "description": "construction d'une porcherie de 240 places d'engraissement sur le site de la station expérimentale porcine de la Chambre d'Agriculture de Bretagne située au lieu-dit Crécom à Saint Nicolas du Pelem",
+     "lieuExecution": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+    },
+    "lots": {
+     "lot": [
+      {
+       "description": "Terrassement - Voirie",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      },
+      {
+       "description": "Gros oeuvre",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      },
+      {
+       "description": "Elévation PREFA et dalles",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      },
+      {
+       "description": "Charpente - Couverture - Bardage - Menuiserie extérieure et intérieure",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      },
+      {
+       "description": "Electricité - Ventilation - Alarme - Plomberie - Trempage - Réseau HP",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      },
+      {
+       "description": "Gestion des effluents",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      },
+      {
+       "description": "Alimentation pneumatique",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      },
+      {
+       "description": "Aménagements PVC et nourisseurs",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      },
+      {
+       "description": "Installations photovoltaïques",
+       "lieuExecutionLivraison": "Station expérimentale de Crécom à Saint Nicolas du Pélem (22480)"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

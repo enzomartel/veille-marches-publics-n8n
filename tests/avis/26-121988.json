@@ -1,0 +1,202 @@
+{
+ "idweb": "26-121988",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "RECTIFICATIF",
+ "annonce_lie": [
+  "26-114281"
+ ],
+ "dateparution": "2026-12-18",
+ "datelimitereponse": "2027-01-21T16:00:00+00:00",
+ "code_departement": [
+  "29"
+ ],
+ "nomacheteur": "EPMS Kerampuilh Carhaix",
+ "objet": "A2218_ EPSM (29) Carhaix - Construction du dispositif d'accueil de l'EPMS de la Vallée de l'Hyères - Travaux",
+ "descripteur_libelle": [
+  "Gros oeuvre",
+  "Bâtiment",
+  "Tous corps d'état",
+  "Charpente",
+  "Menuiserie"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-121988",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": { "@languageID": "FRA", "#text": "EPMS Kerampuilh Carhaix" }
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "CARHAIX-PLOUGUER",
+         "cbc:PostalZone": "29270"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "A2218_ EPSM (29) Carhaix - Construction du dispositif d'accueil de l'EPMS de la Vallée de l'Hyères - Travaux" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "L'opération consiste en la construction du dispositif d'accueil de l'Établissement Public Médico-Social (EPMS) de la Vallée de l'Hyères. Elle est implantée sur un terrain, route de Kerniguez à Carhaix-Plouguer, en remplacement du site actuel de Kerampuilh devenu vétuste. L'établissement accompagne des enfants et adolescents de 6 à 20 ans, déficients intellectuels, avec ou sans troubles associés." },
+     "cac:RealizedLocation": {
+      "cac:Address": {
+       "cbc:CityName": "CARHAUIX-PLOUGUER",
+       "cbc:PostalZone": "29270"
+      }
+     }
+    },
+    "cac:ProcurementProjectLot": [
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0001"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Aménagements paysagers" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Aménagements paysagers" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0002"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Gros-Oeuvre" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Gros-Oeuvre" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0003"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Charpente bois - MOB - Bardage bois" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Charpente bois - MOB - Bardage bois" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0004"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Étanchéité" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Étanchéité" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0005"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Couverture bac acier" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Couverture bac acier" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0006"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Façades ITE" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Façades ITE" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0007"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Menuiseries extérieures aluminium" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Menuiseries extérieures aluminium" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0008"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Cloisons - Doublages" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Cloisons - Doublages" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0009"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Cloisons isothermes" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Cloisons isothermes" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0010"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Chapes - Revêtements de sols durs" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Chapes - Revêtements de sols durs" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0011"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Plomberie - Chauffage - Ventilation (yc GTB)" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Plomberie - Chauffage - Ventilation (yc GTB)" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0012"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Électricité CFO/CFA (yc SSI)" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Électricité CFO/CFA (yc SSI)" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0013"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Ascenseurs" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Ascenseurs" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0014"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Équipements de cuisine" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Équipements de cuisine" }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

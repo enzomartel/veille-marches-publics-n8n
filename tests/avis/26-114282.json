@@ -1,0 +1,72 @@
+{
+ "idweb": "26-114282",
+ "famille": "FNS",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-11-25",
+ "datelimitereponse": "2027-01-14T17:00:00+00:00",
+ "code_departement": [
+  "29"
+ ],
+ "nomacheteur": "EPMS Kerampuilh Carhaix",
+ "objet": "A2218_ EPSM (29) Carhaix - Construction du dispositif d'accueil de l'EPMS de la Vallée de l'Hyères - Travaux",
+ "descripteur_libelle": [
+  "Bâtiment",
+  "Tous corps d'état",
+  "Terrassement",
+  "Menuiserie",
+  "Serrurerie"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-114282",
+ "donnees": {
+  "FNSimple": {
+   "organisme": {
+    "nomOfficiel": "EPMS Kerampuilh Carhaix",
+    "ville": "CARHAIX-PLOUGUER",
+    "cp": "29270"
+   },
+   "initial": {
+    "communication": {
+     "urlDocConsul": "https://example.com/dossier",
+     "nomContact": "Contact fictif",
+     "adresseMailContact": "contact@example.com",
+     "telContact": "06 39 98 00 01"
+    },
+    "natureMarche": {
+     "intitule": "A2218_ EPSM (29) Carhaix - Construction du dispositif d'accueil de l'EPMS de la Vallée de l'Hyères - Travaux",
+     "description": "L'opération consiste en la construction du dispositif d'accueil de l'Établissement Public Médico-Social (EPMS) de la Vallée de l'Hyères. Elle est implantée sur un terrain, route de Kerniguez à Carhaix-Plouguer, en remplacement du site actuel de Kerampuilh devenu vétuste. L'établissement accompagne des enfants et adolescents de 6 à 20 ans, déficients intellectuels, avec ou sans troubles associés.",
+     "lieuExecution": "CARHAIX-PLOUGUER (29)"
+    },
+    "lots": {
+     "lot": [
+      {
+       "description": "Lot 1 - Terrassements généraux - VRD",
+       "lieuExecutionLivraison": "EPMS DE LA VALLEE DE L'HYERES\r\nRoute de KERNIGUEZ\r\n29270 Carhaix-Plouguer"
+      },
+      {
+       "description": "Lot 9 - Menuiseries intérieures",
+       "lieuExecutionLivraison": "EPMS DE LA VALLEE DE L'HYERES\r\nRoute de KERNIGUEZ\r\n29270 Carhaix-Plouguer"
+      },
+      {
+       "description": "Lot 10 - Serrurerie",
+       "lieuExecutionLivraison": "EPMS DE LA VALLEE DE L'HYERES\r\nRoute de KERNIGUEZ\r\n29270 Carhaix-Plouguer"
+      },
+      {
+       "description": "Lot 13 - Faux-plafonds",
+       "lieuExecutionLivraison": "EPMS DE LA VALLEE DE L'HYERES\r\nRoute de KERNIGUEZ\r\n29270 Carhaix-Plouguer"
+      },
+      {
+       "description": "Lot 15 - Revêtement de sols souples",
+       "lieuExecutionLivraison": "EPMS DE LA VALLEE DE L'HYERES\r\nRoute de KERNIGUEZ\r\n29270 Carhaix-Plouguer"
+      },
+      {
+       "description": "Lot 16 - Peinture",
+       "lieuExecutionLivraison": "EPMS DE LA VALLEE DE L'HYERES\r\nRoute de KERNIGUEZ\r\n29270 Carhaix-Plouguer"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

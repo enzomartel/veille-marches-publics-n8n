@@ -1,0 +1,109 @@
+{
+ "idweb": "26-118651",
+ "famille": "MAPA",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-12-08",
+ "datelimitereponse": "2027-01-19T17:00:00+00:00",
+ "code_departement": [
+  "35"
+ ],
+ "nomacheteur": "35 CHU",
+ "objet": "REHABILITATION DU BATIMENT SP6 DU CENTRE HOSPITALIER GUILLAUME REGNIER : \nAMENAGEMENT D’UNE UER, DE LOCAUX SYNDICAUX ET DES LOCAUX DU PMPP",
+ "descripteur_libelle": [
+  "Electricité (travaux)",
+  "Gros oeuvre",
+  "Plomberie (travaux)",
+  "Menuiserie",
+  "Amiante (désamiantage)",
+  "Cloison, faux plafond",
+  "Revêtements muraux",
+  "Ravalement"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-118651",
+ "donnees": {
+  "MAPA": {
+   "organisme": {
+    "correspondantPRM": {
+     "nom": "Fictif",
+     "pren": "Contact"
+    },
+    "acheteurPublic": "35 CHU",
+    "adr": {
+     "cp": "35000",
+     "ville": "Rennes cédex 9"
+    },
+    "coord": {
+     "tel": "06 39 98 00 01",
+     "mel": "contact@example.com"
+    }
+   },
+   "initial": {
+    "description": {
+     "objet": "REHABILITATION DU BATIMENT SP6 DU CENTRE HOSPITALIER GUILLAUME REGNIER :  AMENAGEMENT D’UNE UER, DE LOCAUX SYNDICAUX ET DES LOCAUX DU PMPP",
+     "lieuExecution": {
+      "cp": "35700",
+      "ville": "Rennes"
+     }
+    },
+    "caracteristiques": {
+     "principales": "Il s’agit d’un marché public ordinaire. Le marché public est traité à prix global et forfaitaire fixé à l’acte d’engagement."
+    },
+    "lots": {
+     "tousLots": "",
+     "lot": [
+      {
+       "numLot": "1",
+       "description": "VOIRIES RESEAUX DIVERS"
+      },
+      {
+       "numLot": "2",
+       "description": "GO - DESAMIANTAGE"
+      },
+      {
+       "numLot": "3",
+       "description": "MENUISERIES EXTERIEURES"
+      },
+      {
+       "numLot": "4",
+       "description": "CLOISONNEMENT"
+      },
+      {
+       "numLot": "5",
+       "description": "FAUX-PLAFONDS"
+      },
+      {
+       "numLot": "6",
+       "description": "REVETEMENTS MURAUX ET SOL"
+      },
+      {
+       "numLot": "7",
+       "description": "PLOMBERIE - CHAUFFAGE - VENTILATION"
+      },
+      {
+       "numLot": "8",
+       "description": "ELECTRICITE"
+      },
+      {
+       "numLot": "9",
+       "description": "MENUISERIES INTERIEURES - AGENCEMENT"
+      },
+      {
+       "numLot": "10",
+       "description": "RAVALEMENT DE FACADE"
+      },
+      {
+       "numLot": "11",
+       "description": "ELEVATEUR EXTERIEUR"
+      },
+      {
+       "numLot": "12",
+       "description": "SERRURERIE"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

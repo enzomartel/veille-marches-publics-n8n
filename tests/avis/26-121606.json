@@ -1,0 +1,100 @@
+{
+ "idweb": "26-121606",
+ "famille": "FNS",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-12-16",
+ "datelimitereponse": "2027-01-21T12:00:00+00:00",
+ "code_departement": [
+  "56"
+ ],
+ "nomacheteur": "Mairie de Quiberon",
+ "objet": "Rénovation du cinéma Le Paradis à Quiberon",
+ "descripteur_libelle": [
+  "Gros oeuvre",
+  "Charpente",
+  "Menuiserie",
+  "Cloison, faux plafond",
+  "Peinture (travaux)"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-121606",
+ "donnees": {
+  "FNSimple": {
+   "organisme": {
+    "nomOfficiel": "Mairie de Quiberon",
+    "ville": "QUIBERON",
+    "cp": "56170"
+   },
+   "initial": {
+    "communication": {
+     "urlDocConsul": "https://example.com/dossier",
+     "nomContact": "Contact fictif",
+     "adresseMailContact": "contact@example.com",
+     "telContact": "06 39 98 00 01"
+    },
+    "natureMarche": {
+     "intitule": "Rénovation du cinéma Le Paradis à Quiberon",
+     "description": "Travaux pour la rénovation du cinéma Le Paradis à Quiberon",
+     "lieuExecution": "(56) Morbihan"
+    },
+    "lots": {
+     "lot": [
+      {
+       "description": "GROS OEUVRE - DEMOLITION",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "CHARPENTE METALLIQUE",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "ETANCHEITE",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "COUVERTURE - BARDAGE",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "SERRURERIE",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "MENUISERIES EXTERIEURES",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "MENUISERIES INTERIEURES - AGENCEMENT",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "CLOISONS SECHES - ISOLATION",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "FAUX-PLAFONDS",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "REVETEMENTS DE SOLS - FAÏENCE",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "PEINTURE - REVETEMENTS MURAUX",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "SIEGES DE CINEMA",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      },
+      {
+       "description": "EQUIPEMENTS CVC ET ELECTRICITE",
+       "lieuExecutionLivraison": "(56) Morbihan"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

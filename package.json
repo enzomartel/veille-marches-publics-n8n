@@ -1,0 +1,13 @@
+{
+  "name": "veille-marches-publics-n8n",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Veille quotidienne des marchés publics pour un artisan, avec n8n et les données ouvertes du BOAMP",
+  "scripts": {
+    "construire": "node outils/construire.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

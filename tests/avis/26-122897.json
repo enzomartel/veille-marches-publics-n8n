@@ -1,0 +1,48 @@
+{
+ "idweb": "26-122897",
+ "famille": "FNS",
+ "nature": "RECTIFICATIF",
+ "etat": "RECTIFICATIF",
+ "annonce_lie": [
+  "26-113985"
+ ],
+ "dateparution": "2026-12-18",
+ "datelimitereponse": null,
+ "code_departement": [
+  "35",
+  "22",
+  "56",
+  "53"
+ ],
+ "nomacheteur": "UNIVERSITE DE RENNES",
+ "objet": "Mise en conformité aéraulique du bâtiment 4 de l’IUT de Rennes",
+ "descripteur_libelle": [
+  "Laboratoire (matériel)",
+  "Menuiserie",
+  "Mobilier",
+  "Electricité (travaux)",
+  "Ventilation",
+  "Cloison, faux plafond"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-122897",
+ "donnees": {
+  "FNSimple": {
+   "organisme": {
+    "nomOfficiel": "UNIVERSITE DE RENNES",
+    "ville": "RENNES",
+    "cp": "35700"
+   },
+   "rectificatif": {
+    "avisInitial": {
+     "idWeb": "26-113985",
+     "datePublication": "2026-11-24"
+    },
+    "natureMarche": {
+     "intitule": "Mise en conformité aéraulique du bâtiment 4 de l’IUT de Rennes",
+     "description": "La présente procédure adaptée comporte 4 lots traités par marchés séparés pour : lot 1 (Ventilation), lot 2 (Mobilier de laboratoire), lot 3 (Courants forts et faibles), lot 4 (Menuiserie - faux plafond), suivant la décomposition de l'article 2-4 du règlement de la consultation.\n\nSuivant les articles 2-4-2 du règlement de la consultation, le marché comporte une tranche ferme et 3 tranches optionnelles à réponse oblig"
+    },
+    "infosRectif": "La nouvelle date et heure limite de remise des offres est fixée au mardi 12 janvier 2027 à 11h30."
+   }
+  }
+ }
+}

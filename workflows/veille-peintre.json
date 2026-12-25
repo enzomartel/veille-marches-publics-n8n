@@ -1,0 +1,503 @@
+{
+  "id": "veilleMarchesPeintre",
+  "name": "Veille marchés publics - peintre",
+  "active": false,
+  "nodes": [
+    {
+      "id": "c43aba1f-d44d-b6b3-8a63-91476fecb2aa",
+      "name": "Lancer à la main",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "55714341-7ffc-96a4-fa8a-be83d681d034",
+      "name": "Chaque matin à 7h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "a7f5f6aa-1f1f-c4a8-147b-325f26aa7ee8",
+      "name": "Préparer la mémoire",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "marches_vus_peintre",
+        "columns": {
+          "column": [
+            {
+              "name": "ref",
+              "type": "string"
+            },
+            {
+              "name": "objet",
+              "type": "string"
+            },
+            {
+              "name": "commune",
+              "type": "string"
+            },
+            {
+              "name": "km",
+              "type": "number"
+            },
+            {
+              "name": "limite",
+              "type": "string"
+            },
+            {
+              "name": "note",
+              "type": "number"
+            },
+            {
+              "name": "lot",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "7157fd08-8969-4031-e60f-630149898bda",
+      "name": "Lire les marchés officiels",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "url": "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "where",
+              "value": "code_departement in (\"22\",\"29\",\"35\",\"56\") and type_marche=\"TRAVAUX\" and (datelimitereponse>=now() or (nature in (\"RECTIFICATIF\",\"ANNULATION\") and dateparution>=now(days=-60)))"
+            },
+            {
+              "name": "order_by",
+              "value": "dateparution desc"
+            },
+            {
+              "name": "limit",
+              "value": "100"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "pagination": {
+            "pagination": {
+              "paginationMode": "updateAParameterInEachRequest",
+              "parameters": {
+                "parameters": [
+                  {
+                    "type": "qs",
+                    "name": "offset",
+                    "value": "={{ $pageCount * 100 }}"
+                  }
+                ]
+              },
+              "paginationCompleteWhen": "other",
+              "completeExpression": "={{ ($response.body.results || []).length < 100 }}",
+              "limitPagesFetched": true,
+              "maxRequests": 5
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "fb4d05eb-265a-fb1f-7cd6-46d2a6987845",
+      "name": "Trouver les lots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// ===== Réglages communs aux métiers (à adapter) =====\nconst EMAIL_ARTISAN = 'artisan@example.com';\nconst BASE = { commune: 'Saint-Brieuc', lat: 48.5141, lon: -2.7603 };\nconst DEPARTEMENTS = ['22', '29', '35', '56'];\nconst ZONE = 'en Bretagne';\nconst RAYON_KM = 100;\nconst DELAI_MINI = 4; // en jours : en dessous, trop tard pour répondre correctement\nconst MAXIMUM = 8; // nombre de marchés dans l'email\n// ================================================\n// Les expressions sont testées sur un texte en minuscules, sans accent ni tiret (voir sansAccent).\nconst METIER = {\n  nom: 'peintre',\n  entreprise: 'Peinture Démo',\n  libelle: 'peinture ou ravalement',\n  mots: /\\bpeintures?\\b|\\bravalements?\\b|\\brevetements? mura/,\n  // Une ligne qui contient aussi l'un de ces mots n'est pas un travail de peintre en bâtiment\n  exclus: /anti ?corrosion|signalisation|marquage|routiere|voirie|charpente metallique|peinture (de )?(la )?charpente|pieu/,\n  // Rubriques du BOAMP qui classent déjà l'avis dans le métier\n  rubriques: /peinture|ravalement/,\n};\nconst isoParis = (d) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });\nconst jourLong = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ');\nconst sansAccent = (t) => String(t || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ').replace(/-/g, ' ').replace(/\\s+/g, ' ').trim();\nconst echap = (t) => String(t ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c]));\n\n// Distance routière approchée : vol d'oiseau + 25 %\nfunction km(a, b) {\n  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;\n  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;\n  return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.25);\n}\n// Lit chaque avis en entier et cherche le lot de l'artisan, même si le marché n'est pas classé dans son métier.\n\n// Certains avis sont encodés deux fois (« &amp;lt; ») : on décode donc le & en premier\nconst texteBrut = (t) => String(t || '').replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, \"'\").replace(/&quot;/g, '\"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');\n\n// Les trois formats du BOAMP (eForms, MAPA, FNSimple) n'ont aucune structure commune :\n// on parcourt tout l'arbre et on appelle visite(texte, clé) sur chaque texte.\nfunction parcourir(o, visite, cle = '') {\n  if (typeof o === 'string') return visite(texteBrut(o), cle);\n  if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) parcourir(v, visite, Array.isArray(o) ? cle : k);\n}\nconst premier = (o, cles) => { let r = ''; parcourir(o, (t, k) => { if (!r && cles.includes(k) && t.trim()) r = t.trim(); }); return r; };\n\n// Les lots tels que l'avis les déclare, sans le reste du texte\nfunction lotsOfficiels(donnees) {\n  const lots = [];\n  (function chercher(o) {\n    if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {\n      if (k === 'cac:ProcurementProjectLot' || k === 'lot') lots.push(v); else chercher(v);\n    }\n  })(donnees);\n  return lots;\n}\n\n// Une relance raconte souvent tout le chantier (« LOT 12 - Peinture ») alors qu'un seul lot est remis en concurrence :\n// on ne lit alors que la liste officielle des lots, si l'avis en a une.\nfunction partieUtile(donnees) {\n  if (!/\\brelance/i.test(JSON.stringify(donnees))) return donnees;\n  const lots = lotsOfficiels(donnees);\n  return lots.length ? lots : donnees;\n}\n\n// Lignes qui citent le métier sans décrire de travaux : qualifications demandées, critères de choix\nconst PAS_UN_LOT = /qualibat|qualifelec|qualification|certificat|critere/;\n\n// Un macro-lot énumère parfois dix métiers : on n'affiche que le passage qui cite le nôtre\nconst LONGUEUR_MAXI = 140;\nfunction extrait(net, simple) {\n  const debut = Math.max(0, simple.search(METIER.mots) - 60);\n  const fin = debut + 120;\n  return (debut ? '…' : '') + net.slice(debut, fin).trim() + (fin < net.length ? '…' : '');\n}\n\nfunction trouverLots(donnees) {\n  // Une longue phrase est rarement un intitulé de lot : elle ne sert que si elle vient de la liste officielle\n  // et que l'avis n'a donné aucun intitulé court\n  const lots = new Set(), longs = new Set(), officiels = new Set();\n  parcourir(lotsOfficiels(donnees), (t) => officiels.add(t));\n  parcourir(donnees, (t, cle) => {\n    if (/url|mail|StreetName|CityName/i.test(cle) || !METIER.mots.test(sansAccent(t))) return;\n    // Un texte peut énumérer tous les lots : on coupe aux fins de ligne, aux puces et devant chaque numéro de lot\n    for (const bout of t.split(/[\\n\\r|;•]|,\\s*(?=\\d{1,2}\\s)|\\.\\s+(?=[A-Za-zÀ-ÿ])|(?=\\b[Ll][Oo][Tt]\\s*(?:[Nn]\\s*[°o]\\s*)?\\d)/)) {\n      const net = bout.replace(/^[\\s\\-–:.,]+|[\\s\\-–:.,]+$/g, '').replace(/\\s+/g, ' ');\n      const simple = sansAccent(net);\n      if (!METIER.mots.test(simple) || METIER.exclus.test(simple) || PAS_UN_LOT.test(simple)) continue;\n      if (net.length < LONGUEUR_MAXI) lots.add(net);\n      else if (officiels.has(t)) longs.add(extrait(net, simple));\n    }\n  });\n  // On garde deux libellés distincts, les plus précis d'abord (ceux qui portent un numéro de lot)\n  const noyau = (x) => sansAccent(x).replace(/\\b(lot|n°|no|travaux|de|d)\\b|n°|[^a-z ]/g, ' ').replace(/\\s+/g, ' ').trim();\n  return [...(lots.size ? lots : longs)].sort((x, y) => /\\d/.test(y) - /\\d/.test(x) || x.length - y.length)\n    .filter((x, i, l) => !l.slice(0, i).some((y) => noyau(y).includes(noyau(x)))).slice(0, 2);\n}\n\n// Lieu d'exécution s'il porte un code postal (adresse structurée ou phrase libre), sinon adresse de l'acheteur.\n// Celle-ci n'est gardée que si elle est dans un département de l'avis : la plateforme de publication y figure parfois, à l'autre bout du pays.\nfunction trouverLieu(donnees, departements) {\n  const lieux = [];\n  (function chercher(o) {\n    if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {\n      if (['lieuExecution', 'lieuExecutionLivraison', 'cac:RealizedLocation'].includes(k)) lieux.push(v); else chercher(v);\n    }\n  })(donnees);\n  const propre = (v) => v.replace(/cedex.*/i, '').trim();\n  for (const l of lieux) {\n    if (typeof l === 'string') { // « BP 90422, 35704 Rennes » : le premier nombre n'est pas un code postal\n      const [, cp, ville] = texteBrut(l).match(/(?<!\\b(?:BP|CS)\\s*)\\b(\\d{5})\\b\\s*([A-Za-zÀ-ÿ' -]{3,40})?/) || [];\n      if (cp) return { cp, ville: propre(ville || '') };\n    } else {\n      const cp = premier(l, ['cp', 'cbc:PostalZone']);\n      if (cp) return { cp, ville: propre(premier(l, ['ville', 'cbc:CityName'])) };\n    }\n  }\n  const cp = premier(donnees, ['cp', 'cbc:PostalZone']);\n  if (!departements.some((d) => cp.startsWith(d))) return { cp: '', ville: '' };\n  return { cp, ville: propre(premier(donnees, ['ville', 'cbc:CityName'])) };\n}\n\nconst avis = $input.all().flatMap((page) => page.json.results || []);\n\n// Rectificatifs. Au format eForms, l'avis est republié en entier : il remplace le précédent.\n// Au format FNSimple, il ne contient que la correction, en texte libre et sans date limite exploitable :\n// on garde l'avis initial et on signale qu'il faut vérifier la date.\nconst annule = (a) => a.nature === 'ANNULATION' || a.etat === 'ANNULATION';\nconst remplaces = new Set(), rectificatifs = new Map();\nfor (const a of avis) for (const initial of a.annonce_lie || []) {\n  if (annule(a) || (a.etat === 'RECTIFICATIF' && a.datelimitereponse)) remplaces.add(initial);\n  else if (a.etat === 'RECTIFICATIF' && !rectificatifs.has(initial)) rectificatifs.set(initial, a.url_avis); // le plus récent arrive en premier\n}\nconst ouverts = avis.filter((a) => a.datelimitereponse && !annule(a) && !remplaces.has(a.idweb));\n\nconst aujourdhui = isoParis(new Date());\nconst rang = (id) => { const [annee, numero] = id.split('-').map(Number); return annee * 1e7 + numero; }; // « 26-91769 » est plus ancien que « 26-118651 »\nconst vus = new Map();\nfor (const a of ouverts) {\n  const limite = a.datelimitereponse.slice(0, 10);\n  const jours = Math.round((Date.parse(limite) - Date.parse(aujourdhui)) / 86400000);\n  const rectificatif = rectificatifs.get(a.idweb) || '';\n  if (!(jours >= (rectificatif ? 0 : DELAI_MINI))) continue; // rectifié : la date a pu être repoussée, on le montre quand même\n  let donnees = {};\n  try { donnees = typeof a.donnees === 'string' ? JSON.parse(a.donnees) : a.donnees || {}; } catch (e) { donnees = {}; }\n\n  const lots = trouverLots(partieUtile(donnees));\n  const classe = (a.descripteur_libelle || []).some((x) => METIER.rubriques.test(sansAccent(x)));\n  if (!lots.length && !classe) continue;\n\n  const acheteur = texteBrut(a.nomacheteur).trim();\n  const objet = texteBrut(a.objet).replace(/\\s+/g, ' ').trim();\n  const { cp, ville } = trouverLieu(donnees, a.code_departement || []);\n  const m = { id: a.idweb, objet, acheteur, limite, jours, parution: a.dateparution, lots, classe, ville, cp, url: a.url_avis, rectificatif,\n    dossier: premier(donnees, ['urlDocConsul']), recherche: `${ville} ${cp}`.trim() || acheteur };\n  const cle = sansAccent(acheteur) + '|' + sansAccent(objet); // même marché publié deux fois : on garde le plus récent\n  const deja = vus.get(cle);\n  if (!deja || rang(deja.id) < rang(m.id)) vus.set(cle, m);\n}\nreturn [...vus.values()].map((m) => ({ json: { ...m, lusTotal: ouverts.length } }));\n"
+      }
+    },
+    {
+      "id": "e66a4156-0c0f-aa3f-4cb4-aa9bcc590985",
+      "name": "Situer les marchés",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "url": "https://data.geopf.fr/geocodage/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json.recherche }}"
+            },
+            {
+              "name": "type",
+              "value": "municipality"
+            },
+            {
+              "name": "limit",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000,
+          "batching": {
+            "batch": {
+              "batchSize": 5,
+              "batchInterval": 300
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b43bfacb-3681-d9b4-ef7b-7100cda628d8",
+      "name": "Lire les marchés déjà vus",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "marches_vus_peintre"
+        },
+        "matchType": "allConditions",
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "66a53d5e-6d6e-5fbe-deee-4bb65544511b",
+      "name": "Noter et classer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// ===== Réglages communs aux métiers (à adapter) =====\nconst EMAIL_ARTISAN = 'artisan@example.com';\nconst BASE = { commune: 'Saint-Brieuc', lat: 48.5141, lon: -2.7603 };\nconst DEPARTEMENTS = ['22', '29', '35', '56'];\nconst ZONE = 'en Bretagne';\nconst RAYON_KM = 100;\nconst DELAI_MINI = 4; // en jours : en dessous, trop tard pour répondre correctement\nconst MAXIMUM = 8; // nombre de marchés dans l'email\n// ================================================\n// Les expressions sont testées sur un texte en minuscules, sans accent ni tiret (voir sansAccent).\nconst METIER = {\n  nom: 'peintre',\n  entreprise: 'Peinture Démo',\n  libelle: 'peinture ou ravalement',\n  mots: /\\bpeintures?\\b|\\bravalements?\\b|\\brevetements? mura/,\n  // Une ligne qui contient aussi l'un de ces mots n'est pas un travail de peintre en bâtiment\n  exclus: /anti ?corrosion|signalisation|marquage|routiere|voirie|charpente metallique|peinture (de )?(la )?charpente|pieu/,\n  // Rubriques du BOAMP qui classent déjà l'avis dans le métier\n  rubriques: /peinture|ravalement/,\n};\nconst isoParis = (d) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });\nconst jourLong = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 /, ' 1er ');\nconst sansAccent = (t) => String(t || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[’']/g, ' ').replace(/-/g, ' ').replace(/\\s+/g, ' ').trim();\nconst echap = (t) => String(t ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' }[c]));\n\n// Distance routière approchée : vol d'oiseau + 25 %\nfunction km(a, b) {\n  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;\n  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;\n  return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.25);\n}\n// Note chaque marché sur 100 (distance, délai, lot identifié) et prépare l'email.\nconst connus = new Set($input.all().map((i) => i.json.ref).filter(Boolean));\nconst marches = $('Trouver les lots').all().map((i) => i.json);\nconst lieux = $('Situer les marchés').all().map((i) => i.json);\n\nconst notes = marches.map((m, i) => {\n  const g = ((lieux[i] || {}).features || [])[0];\n  // Le géocodeur propose toujours une réponse : on la refuse si elle n'est pas dans le département de l'avis\n  const fiable = g && m.cp && String(g.properties.postcode || '').slice(0, 2) === m.cp.slice(0, 2);\n  const dist = fiable ? km(BASE, { lat: g.geometry.coordinates[1], lon: g.geometry.coordinates[0] }) : null;\n  const points = {\n    distance: dist === null ? 10 : dist <= 35 ? 45 : dist <= 60 ? 35 : dist <= 90 ? 22 : dist <= 120 ? 12 : 0,\n    delai: m.jours >= 21 ? 30 : m.jours >= 14 ? 24 : m.jours >= 7 ? 12 : 4,\n    lot: m.lots.length ? 25 : 8,\n  };\n  return { ...m, commune: fiable ? g.properties.city || g.properties.name : m.ville, km: dist, note: points.distance + points.delai + points.lot, nouveau: !connus.has(m.id) };\n}).sort((a, b) => b.note - a.note);\nconst retenus = notes.filter((m) => m.km === null || m.km <= RAYON_KM).slice(0, MAXIMUM);\nif (!retenus.length) return []; // rien à moins de RAYON_KM : pas d'email\nconst nouveaux = retenus.filter((m) => m.nouveau).length;\nconst caches = notes.filter((m) => !m.classe).length;\nconst lus = marches[0]?.lusTotal || 0;\n\nconst pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;\nconst lien = (url, texte) => /^https?:/.test(url) ? `<a href=\"${echap(url)}\" style=\"color:#1c5f8a\">${texte}</a>` : '';\nconst carte = (m) => `<div style=\"padding:16px 0;border-top:1px solid #e3e8ec\">\n<div style=\"font-size:13px;color:#5d6d79\">${m.nouveau ? '<b style=\"color:#256b45\">Nouveau</b> · ' : ''}${echap(m.commune || 'Lieu à vérifier')}${m.km !== null ? `, environ ${m.km} km` : ''} · note ${m.note}/100</div>\n<div style=\"font-size:16px;font-weight:600;margin:4px 0;line-height:1.35\">${echap(m.objet.length > 130 ? m.objet.slice(0, 127) + '…' : m.objet)}</div>\n<div>${m.lots.length ? `Votre lot : <b>${m.lots.map(echap).join('</b> et <b>')}</b>` : `Classé ${METIER.libelle}, lot à vérifier dans le dossier`}</div>\n<div style=\"margin-top:4px\">${echap(m.acheteur)}</div>\n<div style=\"margin-top:4px;color:${m.jours < 10 ? '#a8401f' : '#1f3a4d'}\">Réponse avant le <b>${jourLong(m.limite)}</b>, dans ${pluriel(m.jours, 'jour')}</div>\n${m.rectificatif ? `<div style=\"margin-top:4px;color:#a8401f\">Avis rectifié depuis : la date a pu changer. ${lien(m.rectificatif, 'Lire le rectificatif')}</div>` : ''}\n<div style=\"margin-top:8px\">${[lien(m.url, \"Lire l'avis officiel\"), lien(m.dossier, 'Télécharger le dossier')].filter(Boolean).join(' &nbsp; ')}</div></div>`;\n\nconst intro = `<p style=\"margin:0 0 16px\">${lus} avis de travaux en cours ${ZONE} ont été lus en entier. <b>${notes.length}</b> correspondent à votre métier${caches ? `, dont <b>${caches}</b> avec un lot ${METIER.libelle} alors qu'ils ne sont pas classés dans cette rubrique` : ''}. Voici les meilleurs à moins de ${RAYON_KM} km.</p>`;\nconst html = `<div style=\"margin:0;padding:24px 12px;background:#eef1f3;font-family:'Segoe UI',Arial,sans-serif;color:#1d2b36\">\n<div style=\"max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden\">\n<div style=\"padding:22px 26px;background:#1f3a4d;color:#ffffff\"><div style=\"font-size:13px;color:#c9d8e2\">Marchés publics</div><div style=\"font-size:22px;font-weight:600;margin-top:4px;line-height:1.3\">${pluriel(retenus.length, 'marché')} à regarder à moins de ${RAYON_KM} km</div></div>\n<div style=\"padding:22px 26px;font-size:15px;line-height:1.55\">${intro}${retenus.map(carte).join('')}</div>\n<div style=\"padding:14px 26px;border-top:1px solid #e3e8ec;font-size:12px;color:#5d6d79\">Démonstration pour ${echap(METIER.entreprise)}, entreprise fictive.</div></div></div>`;\n\nreturn [{ json: {\n  destinataire: EMAIL_ARTISAN,\n  sujet: `Marchés publics : ${retenus.length} à regarder près de chez vous, dont ${nouveaux} jamais vu${nouveaux > 1 ? 's' : ''}`,\n  html,\n  bilan: { lus, trouves: notes.length, caches },\n  retenus: retenus.map((m) => ({ ref: m.id, objet: m.objet, commune: m.commune || '', km: m.km ?? -1, limite: m.limite, note: m.note, lot: m.lots[0] || '', url: m.url })),\n} }];\n"
+      }
+    },
+    {
+      "id": "f1afbe8c-7821-8e50-284c-e142f0814130",
+      "name": "Envoyer la sélection",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.destinataire }}",
+        "subject": "={{ $json.sujet }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "0d977cd6-b8ba-2271-def6-e5a416ff8469",
+      "name": "Un marché par ligne",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $('Noter et classer').first().json.retenus.map((json) => ({ json }));"
+      }
+    },
+    {
+      "id": "3b07a0ab-191a-32e5-3a97-44d4b36842a0",
+      "name": "Retenir les marchés vus",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "marches_vus_peintre"
+        },
+        "options": {},
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ref",
+              "condition": "eq",
+              "keyValue": "={{ $json.ref }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "value": {
+            "ref": "={{ $json.ref }}",
+            "objet": "={{ $json.objet }}",
+            "commune": "={{ $json.commune }}",
+            "km": "={{ $json.km }}",
+            "limite": "={{ $json.limite }}",
+            "note": "={{ $json.note }}",
+            "lot": "={{ $json.lot }}",
+            "url": "={{ $json.url }}"
+          },
+          "schema": [
+            {
+              "id": "ref",
+              "displayName": "ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "objet",
+              "displayName": "objet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "commune",
+              "displayName": "commune",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "km",
+              "displayName": "km",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "limite",
+              "displayName": "limite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lot",
+              "displayName": "lot",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Chaque matin à 7h": {
+      "main": [
+        [
+          {
+            "node": "Préparer la mémoire",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lancer à la main": {
+      "main": [
+        [
+          {
+            "node": "Préparer la mémoire",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer la mémoire": {
+      "main": [
+        [
+          {
+            "node": "Lire les marchés officiels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire les marchés officiels": {
+      "main": [
+        [
+          {
+            "node": "Trouver les lots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trouver les lots": {
+      "main": [
+        [
+          {
+            "node": "Situer les marchés",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Situer les marchés": {
+      "main": [
+        [
+          {
+            "node": "Lire les marchés déjà vus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lire les marchés déjà vus": {
+      "main": [
+        [
+          {
+            "node": "Noter et classer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Noter et classer": {
+      "main": [
+        [
+          {
+            "node": "Envoyer la sélection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer la sélection": {
+      "main": [
+        [
+          {
+            "node": "Un marché par ligne",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Un marché par ligne": {
+      "main": [
+        [
+          {
+            "node": "Retenir les marchés vus",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  }
+}

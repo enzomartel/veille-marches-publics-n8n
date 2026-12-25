@@ -1,0 +1,65 @@
+{
+ "idweb": "26-117053",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-12-04",
+ "datelimitereponse": "2027-01-11T11:00:00+00:00",
+ "code_departement": [
+  "56"
+ ],
+ "nomacheteur": "SPL Equipements du Morbihan",
+ "objet": "Lot 3 construction de l'externat du collège Saint-Exupéry à VANNES",
+ "descripteur_libelle": [
+  "Bâtiment"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-117053",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": { "@languageID": "FRA", "#text": "SPL EQUIPEMENTS DU MORBIHAN" }
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "VANNES ",
+         "cbc:PostalZone": "56002"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "Marchés de travaux\npour la construction de l'externat du collège Saint-Exupéry à VANNES (56) - Relance du lot 3" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "Mode de passation du marché : Appel d'offres ouvert - article R.2161-2 à R.2161-5 du code de la commande publique.\nMode de dévolution : Corps d'état séparés. Entreprise spécialisée dans le corps d'état ou groupement d'entreprises.\nObjet du marché : Marchés de travaux\npour la construction de l'externat du collège Saint-Exupéry et d'un complexe sportif à VANNES (56) - Relance du lot 3" },
+     "cbc:Note": { "@languageID": "FRA", "#text": "Décomposition en lots :  OUI\nLes travaux sont répartis en 24 lots, traités par marché séparé, á savoir\n- LOT 01 - Terrassement - VRD\n- LOT 02 - Gros-OEuvre\n- LOT 03 - Charpente Bois / Charpente Métallique / Bardage\n- LOT 04 - Etanchéité\n- LOT 05 - Couverture\n- LOT 06 - Menuiserie extérieures / protections solaires\n- LOT 07 - Métallerie\n- LOT 08 - Cloisons / Doublages\n- LOT 09 - Plafonds Suspendus\n- LOT 10 - Menuiseries intérieures / Agencement / Mobiliers\n- LOT 11 - Revêtement de sol / Faïence\n- LOT 12 - Peinture\n- LOT 13 - Ascenseurs\n- LOT 14 - Plomberie / Chauffage / Ventilation\n- LOT 15 - Electricité / Courants forts et faibles\n- LOT 16 - Photovoltaïque\n- LOT 17 - Revêtement de sol sportif\n- LOT 18 - Equipements sportifs et tribunes\n- LOT 19 - Aménagements extérieurs / Espaces verts\n- LOT 20 - Nettoyage\n- LOT 21 - Escalade\n- LOT 22 - Curage / désamiantage et démolition\n- LOT 23 - Signalétique\n- LOT 24 - Volume et prise d'escalade\nLa présente consultation porte sur le lot n° 3 - Charpente Bois / Charpente Métallique / Bardage." },
+     "cac:RealizedLocation": {
+      "cac:Address": {
+       "cbc:CityName": "Vannes",
+       "cbc:PostalZone": "56000"
+      }
+     }
+    },
+    "cac:ProcurementProjectLot": {
+     "cbc:ID": {
+      "@schemeName": "Lot",
+      "#text": "LOT-0001"
+     },
+     "cac:ProcurementProject": {
+      "cbc:Name": { "@languageID": "FRA", "#text": "Charpente Bois / Charpente Métallique / Bardage" },
+      "cbc:Description": { "@languageID": "FRA", "#text": "Charpente Bois / Charpente Métallique / Bardage" }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "idweb": "26-112336",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "RECTIFICATIF",
+ "annonce_lie": [
+  "26-104808"
+ ],
+ "dateparution": "2026-11-20",
+ "datelimitereponse": "2027-01-04T11:00:00+00:00",
+ "code_departement": [
+  "44",
+  "49",
+  "56",
+  "77",
+  "85"
+ ],
+ "nomacheteur": "Université Gustave Eiffel",
+ "objet": "Rénovation énergétique de deux bâtiments DARCY et BOUGUER et de la chaufferie attenante de l’Université Gustave Eiffel – Campus de Nantes à BOUGUENAIS (44)",
+ "descripteur_libelle": [
+  "Chauffage (travaux)",
+  "Electricité (travaux)",
+  "Peinture (travaux)"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-112336",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": { "@languageID": "FRA", "#text": "Université Gustave Eiffel" }
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "Marne la Vallée",
+         "cbc:PostalZone": "77454"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "Rénovation énergétique de deux bâtiments" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "Rénovation énergétique de deux bâtiments DARCY et BOUGUER et de la chaufferie attenante de l’Université Gustave Eiffel – Campus de Nantes à BOUGUENAIS (44)" },
+     "cac:RealizedLocation": {
+      "cac:Address": {
+       "cbc:CityName": "Bouguenais",
+       "cbc:PostalZone": "44344"
+      }
+     }
+    },
+    "cac:ProcurementProjectLot": [
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0001"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 1" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Désamiantage - Carottages" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0002"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 2" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Terrassements – Gros Oeuvre" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0003"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 3" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Façade à ossature bois (FOB) - Isolation Thermique par l’extérieure (ITE) - Bardage bois" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0004"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 4" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Étanchéité" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0005"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 5" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Menuiseries Extérieures & serrurerie" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0006"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 6" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Travaux intérieurs (Cloisons sèches – Plafonds - Menuiseries Intérieures - Peintures) – Ravalement" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0007"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 7" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Chauffage - Ventilation" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0008"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 8" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Électricité" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0009"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 9" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Photovoltaïque" }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

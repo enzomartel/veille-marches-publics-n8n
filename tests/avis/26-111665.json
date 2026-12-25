@@ -1,0 +1,224 @@
+{
+ "idweb": "26-111665",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-11-19",
+ "datelimitereponse": "2027-01-08T11:00:00+00:00",
+ "code_departement": [
+  "22"
+ ],
+ "nomacheteur": "Mairie de Trélivan",
+ "objet": "RECONSTRUCTION DE L'ECOLE MATERNELLE DU GROUPE SCOLAIRE JEAN FERRAT",
+ "descripteur_libelle": [
+  "Gros oeuvre",
+  "Tous corps d'état",
+  "Photovoltaïque",
+  "Amiante (désamiantage)",
+  "Bâtiment"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-111665",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": { "@languageID": "FRA", "#text": "Mairie de Trélivan" }
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "TRELIVAN",
+         "cbc:PostalZone": "22100"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "RECONSTRUCTION DE L'ECOLE MATERNELLE DU GROUPE SCOLAIRE JEAN FERRAT" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "Le présent marché a pour objet l'exécution des travaux de démolition, curage, désamiantage et reconstruction de l'école maternelle du groupe scolaire « Jean Ferrat » à Trélivan (22100), bâtiment de plain-pied à haute performance environnementale et réemploi." }
+    },
+    "cac:ProcurementProjectLot": [
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0001"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "REEMPLOI DE MATERIAUX" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "L’objectif principal du lot n°01 est dédié aux opérations de dépose, de conditionnement, de stockage, de transport, de vente/don et d’achat sourcing et reconditionnement de matériaux ciblés, en vue de leur mise à disposition pour réintégration dans le projet de restructuration de l’école par les entreprises titulaires des lots techniques" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0002"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "DESAMIANTAGE / DEPLOMBAGE/ CURAGE/ DEMOLITION" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "- Les travaux de désamiantage : - Les travaux préparatoires (plan de retrait, confinement des zones), - Les déposes préalables liées aux travaux de désamiantage, à la charge du présent lot, - La dépose des matériaux contenant de l’amiante, - Les restitutions, - L’évacuation des déchets, - L’établissement du rapport final d’intervention.  Les travaux de déplombage,  Les travaux de déconstruction,  L’évacuation des " }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0003"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "VRD - Gros-OEuvre" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "LLes travaux comprendront :  Reprises dans oeuvre,  Terrassements,  Réseaux enterrés,  Infrastructure,  Superstructure,  Ouvrages divers,  Finitions,  Voiries,  Aménagements extérieurs." }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0004"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "CHARPENTE / MUR OSSATURE BOIS / BARDAGE" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Les travaux comprendront :  Les charpentes support de toiture,  Les murs à ossature bois,  Les murs caissons de façade à remplissage paille,  Les murs terre-chaux-chanvre au droit de la circulation." }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0005"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "MENUISERIES EXTERIEURES" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Prestations de MENUISERIES EXTERIEURES dans le cadre des travaux de reconstruction de l'école maternelle Jean Ferrat" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0006"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "COUVERTURE ARDOISES" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Travaux de couverture en ardoises" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0007"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "COUVERTURE ACIER" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Travaux de couverture acier" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0008"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "SERRURERIE" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Travaux de serrurerie" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0009"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "MENUISERIE / AGENCEMENT" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "travaux de menuiserie intérieures" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0010"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "DOUBLAGE / CLOISON" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "travaux de doublage -cloisons" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0011"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "PLAFONDS" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Travaux Plafonds" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0012"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "REVETEMENT DE SOL ET FAIENCE" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Travaux de revêtement de sols" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0013"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "PEINTURE" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Travaux peinture" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0014"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "CVC PBS" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "CHAUFFAGE VENTILATION PLOMBERIE SANITAIRES" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0015"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "ELECTRICITE / CFO / CFA" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "ELECTRICITE / COURANTS FAIBLES" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0016"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "PHOTOVOLTAIQUE" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Fourniture  pose et raccordement  paramétrage panneaux photovoltaïques" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0017"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "ESPACES VERTS" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "AMENAGEMENT PAYSAGER" }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

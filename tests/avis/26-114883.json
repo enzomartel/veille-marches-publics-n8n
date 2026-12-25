@@ -1,0 +1,84 @@
+{
+ "idweb": "26-114883",
+ "famille": "MAPA",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-11-26",
+ "datelimitereponse": "2027-01-08T12:00:00+00:00",
+ "code_departement": [
+  "63"
+ ],
+ "nomacheteur": "Centre Hospitalier de Billom",
+ "objet": "Marché de travaux pour l’aménagement d’un centre de consultation dans les locaux de la médecine du travail du Centre Hospitalier de Billom (63)",
+ "descripteur_libelle": [
+  "Maçonnerie"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-114883",
+ "donnees": {
+  "MAPA": {
+   "organisme": {
+    "correspondantPRM": {
+     "nom": "Fictif",
+     "pren": "Contact"
+    },
+    "acheteurPublic": "63 CHU",
+    "adr": {
+     "cp": "63003",
+     "ville": "Clermont-Ferrand Cedex 1"
+    },
+    "coord": {
+     "tel": "06 39 98 00 01",
+     "mel": "contact@example.com"
+    }
+   },
+   "initial": {
+    "description": {
+     "objet": "Marché de travaux pour l’aménagement d’un centre de consultation dans les locaux de la médecine du travail du Centre Hospitalier de Billom (63",
+     "lieuExecution": {
+      "cp": "63160",
+      "ville": "Billom"
+     }
+    },
+    "caracteristiques": {},
+    "lots": {
+     "tousLots": "",
+     "lot": [
+      {
+       "numLot": "1",
+       "description": "Démolition Gros œuvre"
+      },
+      {
+       "numLot": "2",
+       "description": "Plâtrerie peinture plafond"
+      },
+      {
+       "numLot": "3",
+       "description": "Pose de revêtement de sols"
+      },
+      {
+       "numLot": "4",
+       "description": "Menuiserie intérieure"
+      },
+      {
+       "numLot": "5",
+       "description": "Menuiserie extérieure"
+      },
+      {
+       "numLot": "6",
+       "description": "Plomberie CVC"
+      },
+      {
+       "numLot": "7",
+       "description": "Electricité-courant fort et courant faible"
+      },
+      {
+       "numLot": "8",
+       "description": "VRD: SIGNALISATION HORIZONTALE PEINTURE AU SOL et ACCES PMR ENTRE SERVICE"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

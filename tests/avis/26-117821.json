@@ -1,0 +1,44 @@
+{
+ "idweb": "26-117821",
+ "famille": "FNS",
+ "nature": "RECTIFICATIF",
+ "etat": "RECTIFICATIF",
+ "annonce_lie": [
+  "26-114282"
+ ],
+ "dateparution": "2026-12-04",
+ "datelimitereponse": null,
+ "code_departement": [
+  "29"
+ ],
+ "nomacheteur": "EPMS Kerampuilh Carhaix",
+ "objet": "A2218_ EPSM (29) Carhaix - Construction du dispositif d'accueil de l'EPMS de la Vallée de l'Hyères - Travaux",
+ "descripteur_libelle": [
+  "Bâtiment",
+  "Tous corps d'état",
+  "Terrassement",
+  "Menuiserie",
+  "Serrurerie"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-117821",
+ "donnees": {
+  "FNSimple": {
+   "organisme": {
+    "nomOfficiel": "EPMS Kerampuilh Carhaix",
+    "ville": "CARHAIX-PLOUGUER",
+    "cp": "29270"
+   },
+   "rectificatif": {
+    "avisInitial": {
+     "idWeb": "26-114282",
+     "datePublication": "2026-11-25"
+    },
+    "natureMarche": {
+     "intitule": "A2218_ EPSM (29) Carhaix - Construction du dispositif d'accueil de l'EPMS de la Vallée de l'Hyères - Travaux",
+     "description": "L'opération consiste en la construction du dispositif d'accueil de l'Établissement Public Médico-Social (EPMS) de la Vallée de l'Hyères. Elle est implantée sur un terrain, route de Kerniguez à Carhaix-Plouguer, en remplacement du site actuel de Kerampuilh devenu vétuste. L'établissement accompagne des enfants et adolescents de 6 à 20 ans, déficients intellectuels, avec ou sans troubles associés."
+    },
+    "infosRectif": "Section 3 de l'avis initial  - Critères d'attribution :\nau lieu de : \" Valeur technique de l'offre pour 30 % - Prix pour 50 % - Critère environnemental pour 20 % \"\nlire : \" Valeur technique de l'offre pour 30 % - Prix pour 60 % - Critère environnemental pour 10 % \"\nLa date limite de réception des offres reste fixée au 14/01/2027 à 17h00."
+   }
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "idweb": "26-121417",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "RECTIFICATIF",
+ "annonce_lie": [
+  "26-114681"
+ ],
+ "dateparution": "2026-12-17",
+ "datelimitereponse": "2027-01-20T16:00:00+00:00",
+ "code_departement": [
+  "49"
+ ],
+ "nomacheteur": "Meldomys",
+ "objet": "Accord-cadre pour la construction de maisons individuelles - Groupement de commande",
+ "descripteur_libelle": [
+  "Bâtiment"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-121417",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": "Plateforme de publication (nom fictif)"
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "Seyssinet-Pariset",
+         "cbc:PostalZone": "38170"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "Accord-cadre pour la construction de maisons individuelles - Groupement de commande" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "Le présent accord-cadre a pour objet la construction de pavillons individuels dans le cadre d'opérations comprenant jusqu'à 10 logements, dont la maîtrise d'ouvrage est assurée par Meldomys ou par Jaxed.\nIl s'agit d'un accord-cadre multi-attributaire s'exécutant par l'émission de bons de commande en application de l'article R.2162-13 et suivants.\nChaque lot, tel que défini ci-après, est attribué à 3 entreprises, sous" }
+    },
+    "cac:ProcurementProjectLot": [
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0001"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot n°01 : Gestion de chantier - Loire Angers" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Lot n°01 : Gestion de chantier - Loire Angers" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0014"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot n°14 : Peinture - Revêtement de sol - Loire Angers" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Lot n°14 : Peinture - Revêtement de sol - Loire Angers" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0016"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot n°16 : Electricité - Ventilation - Loire Angers" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Lot n°16 : Electricité - Ventilation - Loire Angers" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0033"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot n°33 : Peinture - Revêtement de sol - Mauges Choletais" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Lot n°33 : Peinture - Revêtement de sol - Mauges Choletais" }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

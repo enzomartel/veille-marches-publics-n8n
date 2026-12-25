@@ -1,0 +1,82 @@
+{
+ "idweb": "26-115818",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-12-01",
+ "datelimitereponse": "2027-01-11T10:00:00+00:00",
+ "code_departement": [
+  "13"
+ ],
+ "nomacheteur": "CARSAT SUD-EST",
+ "objet": "Travaux préparatoires dans le cadre de la construction du nouveau siège social de la Carsat Sud-Est - Site de Marseille (13)",
+ "descripteur_libelle": [
+  "Démolition"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-115818",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": { "@languageID": "FRA", "#text": "CARSAT SUD-EST" }
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "Marseille cedex 20",
+         "cbc:PostalZone": "13386"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "Travaux préparatoires dans le cadre de la construction du nouveau siège social de la Carsat Sud-Est - Site de Marseille (13)" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "Travaux ayant pour objet les travaux anticipés dits « travaux préparatoires » qui ont pour objectif de libérer une plateforme dégagée de toute construction avant le démarrage des travaux de construction neuve du nouveau siège de la CARSAT Sud-Est. Ils comprennent le curage, le désamiantage, la dépose sélective pour réemploi et la déconstruction totale des bâtiments Chave et Sakakini, y compris infrastructures, fondat" },
+     "cac:RealizedLocation": {
+      "cac:Address": {
+       "cbc:CityName": "Marseille",
+       "cbc:PostalZone": "13005"
+      }
+     }
+    },
+    "cac:ProcurementProjectLot": [
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0001"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 1-Travaux de désamiantage, curage, dépose sélective et déconstruction" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Lot 1-Travaux de désamiantage, curage, dépose sélective et déconstruction" }
+      },
+      "cac:AwardingTerms": {
+       "cbc:Description": "Sous-critère 3.2-Maîtrise de consommations d'eau, d'électricité, carburants en phase chantier"
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0002"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Lot 2-Travaux de dépose soignée, conditionnement, préparation et stockage des matériaux destinés au réemploi" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "Lot 2-Travaux de dépose soignée, conditionnement, préparation et stockage des matériaux destinés au réemploi" }
+      },
+      "cac:AwardingTerms": {
+       "cbc:Description": "Sous-critère 3.2 -Maîtrise de consommations d'eau, d'électricité, carburants en phase chantier"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

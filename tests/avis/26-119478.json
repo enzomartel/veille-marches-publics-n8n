@@ -1,0 +1,106 @@
+{
+ "idweb": "26-119478",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "RECTIFICATIF",
+ "annonce_lie": [
+  "26-118572"
+ ],
+ "dateparution": "2026-12-11",
+ "datelimitereponse": "2027-01-28T11:00:00+00:00",
+ "code_departement": [
+  "13"
+ ],
+ "nomacheteur": "SOLIDEO ALPES 2030",
+ "objet": "Marché de travaux pour la rénovation du complexe sportif de la piste olympique combinée de bobsleigh, luge et skeleton à La Plagne Tarentaise",
+ "descripteur_libelle": [
+  "Gros oeuvre",
+  "Electricité (travaux)",
+  "Menuiserie",
+  "Chauffage (travaux)",
+  "Couverture"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-119478",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": "Plateforme de publication (nom fictif)"
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "Seyssinet-Pariset",
+         "cbc:PostalZone": "38170"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "Marché de travaux pour la rénovation du complexe sportif de la piste olympique combinée de bobsleigh, luge et skeleton à La Plagne Tarentaise" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "En vue de l'organisation des Jeux Olympiques d'Albertville 1992, une infrastructure de bobsleigh a été réalisée sur le territoire de la Commune de La Plagne Tarentaise Cette infrastructure doit être réhabilitée et modernisée pour être compatible avec le cahier des charges des JOP 2030, de façon à répondre aux objectifs sportifs et d'héritage du Comité International Olympique.\nCe projet de réhabilitation s'inscrit dan" }
+    },
+    "cac:ProcurementProjectLot": [
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0001"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Structure - Clos couvert - Réhabilitation" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "- Désamiantage et déplombage ponctuels avant curage et démolition - Ensemble des terrassements, voiries et réseaux divers (VRD) - Réparation mur écailles et fondations spéciales - Installations de chantier - Ensemble du clos couvert : gros oeuvre, charpente et métallerie - Hydrodémolition et reprise béton des virages 6 et 15 - Couverture et étanchéité des bâtiments - Menuiseries extérieures, occultation et traitement" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0002"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Parachèvement" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "- Ce lot concerne toutes les finitions intérieures des bâtiments : serrurerie, métallerie, plâtrerie, plafonds, revêtements de sols, peinture et revêtements muraux" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0003"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Chauffage, ventilation, plomberie sanitaire, GTB" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "- Rénovation énergétique des bâtiments existants avec rajout de CTA et de chauffage connectés. Reprise des installations de plomberie existantes - Pour les bâtiments neufs production d'énergie par chaudières bois granulé, diffusion par radiateurs et panneaux rayonnants eau chaude, centrale de traitement d'air pour l'air hygiénique et installations de plomberie sanitaire - Création d'une GTB de pilotage des installati" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0004"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Électricité, turbine &amp; éclairage piste" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "- Remplacement des installations du poste HT/BT : cellule, transformateur, TGBT - Rénovation CFO et CFA des bâtiments conservés - Installations techniques neuves sur les bâtiments créés - Remise à niveau du système de chronométrie, vidéosurveillance et sonorisation de la piste - Remplacement de l'éclairage de la piste avec pilotage du niveau d'éclairement - Passage en LED de l'éclairage extérieur" }
+      }
+     },
+     {
+      "cbc:ID": {
+       "@schemeName": "Lot",
+       "#text": "LOT-0005"
+      },
+      "cac:ProcurementProject": {
+       "cbc:Name": { "@languageID": "FRA", "#text": "Couverture type toiles tendues" },
+       "cbc:Description": { "@languageID": "FRA", "#text": "- Remplacement des toiles tendues latérales de la piste - Ensemble de bâches fixes et de bâches sur enrouleurs" }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "idweb": "26-114536",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-11-27",
+ "datelimitereponse": "2026-12-30T10:00:00+00:00",
+ "code_departement": [
+  "71"
+ ],
+ "nomacheteur": "Le Grand Chalon",
+ "objet": "Rénovation de l'Espace Nautique du Grand Chalon - lot n°5 : déplombage - peinture - charpente métallique",
+ "descripteur_libelle": [
+  "Charpente"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-114536",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": { "@languageID": "FRA", "#text": "Le Grand Chalon" }
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "Chalon-sur-Saône cedex",
+         "cbc:PostalZone": "71106"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "Rénovation de l'Espace Nautique du Grand Chalon - lot n°5 : déplombage - peinture - charpente métallique" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "La présente procédure fait suite à la déclaration sans suite du lot n°5 pour motif d'intérêt général en application de l'article R2185-1 du code de la Commande Publique (référence de l'avis : Avis n°26-77979 publié au BOAMP et avis n° 546534-2026 publié au JOUE le 06/08/2026).\n- L'opération de travaux est composé de 17 lots, le présent avis concerne uniquement le lot n°5 : déplombage - peinture - charpente métallique" },
+     "cac:RealizedLocation": {
+      "cac:Address": {
+       "cbc:CityName": "Chalon-sur-Saône",
+       "cbc:PostalZone": "71100"
+      }
+     }
+    },
+    "cac:ProcurementProjectLot": {
+     "cbc:ID": {
+      "@schemeName": "Lot",
+      "#text": "LOT-0001"
+     },
+     "cac:ProcurementProject": {
+      "cbc:Name": { "@languageID": "FRA", "#text": "Rénovation de l'Espace Nautique du Grand Chalon  lot n°5 : déplombage  peinture  charpente métallique" },
+      "cbc:Description": { "@languageID": "FRA", "#text": "En application des dispositions de l'article L2112-2 du code de la commande publique, l'exécution du marché comporte une clause obligatoire d'insertion par l'activité économique. Le lot comporte le chiffrage obligatoire de la prestation supplémentaire éventuelle (PSE) suivante : charpente \nHBL : décapage et remise en peinture charpente HBL" }
+     }
+    }
+   }
+  }
+ }
+}

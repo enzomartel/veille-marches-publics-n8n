@@ -1,0 +1,61 @@
+{
+ "idweb": "26-123141",
+ "famille": "FNS",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-12-18",
+ "datelimitereponse": "2027-01-22T12:00:00+00:00",
+ "code_departement": [
+  "38"
+ ],
+ "nomacheteur": "Département de l'Isère",
+ "objet": "Remplacement du groupe électrogène de l'Hôtel du Département à Grenoble",
+ "descripteur_libelle": [
+  "Electricité (travaux)",
+  "Groupe électrogène"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-123141",
+ "donnees": {
+  "FNSimple": {
+   "organisme": {
+    "nomOfficiel": "Département de l'Isère",
+    "ville": "Grenoble",
+    "cp": "38022"
+   },
+   "initial": {
+    "communication": {
+     "urlDocConsul": "https://example.com/dossier",
+     "nomContact": "Contact fictif",
+     "adresseMailContact": "contact@example.com",
+     "telContact": "06 39 98 00 01"
+    },
+    "natureMarche": {
+     "intitule": "Remplacement du groupe électrogène de l'Hôtel du Département à Grenoble",
+     "description": "Chaque lot fera l'objet d'une attribution séparée.\nLes prestations sont réglées par des prix forfaitaires.\nLe présent marché a pour objet la réalisation des travaux pour le remplacement du groupe électrogène de l'Hôtel du département, 7 rue Fantin Latour - 38000 GRENOBLE",
+     "lieuExecution": "FRK24 - Isère"
+    },
+    "lots": {
+     "lot": [
+      {
+       "description": "01 : Groupe Electrogène. Groupe électrogène : dépose du groupe existant, pose et repli d'un groupe provisoire et pose d'un groupe définitif",
+       "lieuExecutionLivraison": "7 rue Fantin Latour\n38000\nGrenoble"
+      },
+      {
+       "description": "02 : Installation de chantier - Démolition - Maçonnerie - Etanchéité liquide - Serrurerie - Métallerie - Cloisons - Doublages - Faux-plafond - Menuiseries intérieures bois - Peinture. Installation de chantier - Démolition - Maçonnerie - Etanchéité liquide - Serrurerie - Métallerie - Cloisons - Doublages - Faux-plafond - Menuiseries intérieures bois - Peinture",
+       "lieuExecutionLivraison": "7 rue Fantin Latour\n38000\nGrenoble"
+      },
+      {
+       "description": "03 : Désamiantage. Désamiantage",
+       "lieuExecutionLivraison": "7 rue Fantin Latour\n38000\nGrenoble"
+      },
+      {
+       "description": "04 : Fumisterie. Fumisterie",
+       "lieuExecutionLivraison": "7 rue Fantin Latour\n38000\nGrenoble"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

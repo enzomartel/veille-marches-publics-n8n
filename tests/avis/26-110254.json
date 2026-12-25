@@ -1,0 +1,63 @@
+{
+ "idweb": "26-110254",
+ "famille": "JOUE",
+ "nature": "APPEL_OFFRE",
+ "etat": "INITIAL",
+ "annonce_lie": null,
+ "dateparution": "2026-11-14",
+ "datelimitereponse": "2027-01-04T15:00:00+00:00",
+ "code_departement": [
+  "76"
+ ],
+ "nomacheteur": "Metropole Rouen Normandie",
+ "objet": "Fourniture et mise en oeuvre de produits de marquage pour la signalisation routière horizontale - Relance Lot 5",
+ "descripteur_libelle": [
+  "Signalisation"
+ ],
+ "url_avis": "https://www.boamp.fr/pages/avis/?q=idweb:26-110254",
+ "donnees": {
+  "EFORMS": {
+   "ContractNotice": {
+    "efac:SelectionCriteria": [
+     {
+      "cbc:Description": { "@languageID": "FRA", "#text": "Certificat Fntp 371 - Mise en oeuvre de produits de marquage routier pour signalisation routière : Peintures, enduits, bandes préfabriquées, équipements divers de sécurité, etc…" }
+     }
+    ],
+    "efac:Organizations": {
+     "efac:Organization": [
+      {
+       "efac:Company": {
+        "cac:PartyName": {
+         "cbc:Name": "Plateforme de publication (nom fictif)"
+        },
+        "cac:PostalAddress": {
+         "cbc:CityName": "Seyssinet-Pariset",
+         "cbc:PostalZone": "38170"
+        },
+        "cac:Contact": {
+         "cbc:Name": "Contact fictif",
+         "cbc:Telephone": "06 39 98 00 01",
+         "cbc:ElectronicMail": "contact@example.com"
+        }
+       }
+      }
+     ]
+    },
+    "cac:ProcurementProject": {
+     "cbc:Name": { "@languageID": "FRA", "#text": "Fourniture et mise en oeuvre de produits de marquage pour la signalisation routière horizontale - Relance Lot 5" },
+     "cbc:Description": { "@languageID": "FRA", "#text": "La présente consultation concerne : Les travaux de signalisation horizontale sur les voies dites métropolitaines des communes de Roncherolles sur le Vivier, Darnétal, Saint Jacques sur Darnétal, Saint Léger du Bourg Denis, Saint Aubin Epinay et Montmain du pôle Plateaux Robec, ainsi que tout espace privé facilitant l'accès des équipements publics.\nSont exclus les travaux de signalisation horizontale, sur les plates-f" }
+    },
+    "cac:ProcurementProjectLot": {
+     "cbc:ID": {
+      "@schemeName": "Lot",
+      "#text": "LOT-0000"
+     },
+     "cac:ProcurementProject": {
+      "cbc:Name": { "@languageID": "FRA", "#text": "Fourniture et mise en oeuvre de produits de marquage pour la signalisation routière horizontale - Relance Lot 5" },
+      "cbc:Description": { "@languageID": "FRA", "#text": "La présente consultation concerne : Les travaux de signalisation horizontale sur les voies dites métropolitaines des communes de Roncherolles sur le Vivier, Darnétal, Saint Jacques sur Darnétal, Saint Léger du Bourg Denis, Saint Aubin Epinay et Montmain du pôle Plateaux Robec, ainsi que tout espace privé facilitant l'accès des équipements publics.\nSont exclus les travaux de signalisation horizontale, sur les plates-f" }
+     }
+    }
+   }
+  }
+ }
+}
